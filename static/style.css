@@ -1,0 +1,250 @@
+body { 
+  font-family: Arial, sans-serif; 
+  margin: 20px; 
+  background: #f4f6f9; 
+  line-height: 1.6; 
+  color: #333; 
+}
+
+h1 { 
+  text-align: center; 
+  color: #1a3c6e; 
+  font-size: 28px; 
+  margin-bottom: 10px; 
+}
+
+h2 { 
+  text-align: center; 
+  color: #d35400; 
+  font-size: 22px; 
+  margin: 30px 0 20px; 
+}
+
+.param { 
+  background: #d0e4ff; 
+  padding: 16px; 
+  margin: 30px 0 10px; 
+  font-weight: bold; 
+  font-size: 20px; 
+  border-radius: 8px; 
+  text-align: center; 
+}
+
+.section { 
+  background: #fff3cd; 
+  padding: 12px; 
+  margin: 20px 0 10px; 
+  font-weight: bold; 
+  font-size: 17px; 
+  border-left: 6px solid #f39c12; 
+}
+
+.item { 
+  margin: 16px 0; 
+  padding: 18px; 
+  background: white; 
+  border: 1px solid #ddd; 
+  border-radius: 8px; 
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1); 
+}
+
+.upload-btn { 
+  background: #1976d2; 
+  color: white; 
+  padding: 10px 20px; 
+  border: none; 
+  border-radius: 5px; 
+  cursor: pointer; 
+  font-size: 14px; 
+  margin-right: 10px;
+}
+
+.upload-btn:hover { 
+  background: #1565c0; 
+}
+
+.download-btn {
+  background: #27ae60;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  margin-right: 10px;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.download-btn:hover {
+  background: #229954;
+}
+
+.view-btn {
+  background: #8e44ad;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  margin-right: 10px;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.view-btn:hover {
+  background: #7d3c98;
+}
+
+.delete-btn {
+  background: #e74c3c;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  margin-right: 10px;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.delete-btn:hover {
+  background: #c0392b;
+}
+
+.file-name { 
+  margin-left: 15px; 
+  font-style: italic; 
+  color: #27ae60; 
+  font-weight: bold; 
+}
+
+.file-status {
+  margin-left: 15px;
+  font-style: italic;
+  color: #e74c3c;
+  font-weight: bold;
+}
+
+.file-info {
+  margin-left: 15px;
+  font-size: 12px;
+  color: #7f8c8d;
+}
+
+input[type="file"] { 
+  display: none; 
+}
+
+.login-container {
+  max-width: 400px;
+  margin: 100px auto;
+  padding: 30px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.login-container h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  color: #1a3c6e;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+  color: #333;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 12px;
+  background: #1976d2;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background: #1565c0;
+}
+
+.error-message {
+  color: #e74c3c;
+  margin-bottom: 15px;
+  padding: 10px;
+  background: #ffeaea;
+  border-radius: 5px;
+  text-align: center;
+}
+
+.admin-header {
+  background: #1a3c6e;
+  color: white;
+  padding: 15px 20px;
+  margin: -20px -20px 20px -20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.admin-header a {
+  color: white;
+  text-decoration: none;
+  padding: 8px 15px;
+  background: #d35400;
+  border-radius: 5px;
+}
+
+.admin-header a:hover {
+  background: #c0392b;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: bold;
+  margin-left: 10px;
+}
+
+.status-uploaded {
+  background: #27ae60;
+  color: white;
+}
+
+.status-missing {
+  background: #e74c3c;
+  color: white;
+}
+
+@media print { 
+  .upload-btn, .download-btn, .view-btn { 
+    display: none; 
+  } 
+  .item { 
+    box-shadow: none; 
+    border: 1px solid #000; 
+  } 
+}
+

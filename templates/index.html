@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AREA IV: Support to Students - Evidence Portal</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <h1>AREA IV<br>SUPPORT TO STUDENTS</h1>
+  <h2>Evidence Upload Portal</h2>
+  
+  <div style="text-align: center; margin: 20px 0;">
+    <a href="{{ url_for('admin') }}" style="background: #1a3c6e; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px;">Admin Login</a>
+  </div>
+
+  <div id="content"></div>
+
+  <script>
+    let evidenceItems = [];
+    let itemsByParam = {};
+
+    // Load evidence items from API
+    async function loadEvidenceItems() {
+      try {
+        const response = await fetch('/api/evidence-items');
+        evidenceItems = await response.json();
+        
+        // Group by parameter
+        itemsByParam = {};
+        evidenceItems.forEach(item => {
+          if (!itemsByParam[item.parameter]) {
+            itemsByParam[item.parameter] = {};
+          }
+          if (!itemsByParam[item.parameter][item.section]) {
+            itemsByParam[item.parameter][item.section] = [];
+          }
+          itemsByParam[item.parameter][item.section].push(item);
+        });
+        
+        renderContent();
+      } catch (error) {
+        console.error('Error loading evidence items:', error);
+        document.getElementById('content').innerHTML = '<p style="text-align: center; color: red;">Error loading evidence items. Please refresh the page.</p>';
+      }
+    }
+
+    function renderContent() {
+      const content = document.getElementById('content');
+      const paramNames = {
+        'A': 'PARAMETER A: STUDENT SERVICES PROGRAM (SSP)',
+        'B': 'PARAMETER B: STUDENT WELFARE',
+        'C': 'PARAMETER C: STUDENT DEVELOPMENT',
+        'D': 'PARAMETER D: INSTITUTIONAL STUDENT PROGRAMS AND SERVICES',
+        'E': 'PARAMETER E: RESEARCH, MONITORING AND EVALUATION'
+      };
+
+      let html = '';
+      
+      ['A', 'B', 'C', 'D', 'E'].forEach(param => {
+        if (!itemsByParam[param]) return;
+        
+        html += `<div class="param">${paramNames[param]}</div>`;
+        
+        Object.keys(itemsByParam[param]).forEach(section => {
+          html += `<div class="section">${section}</div>`;
+          
+          itemsByParam[param][section].forEach(item => {
+            const hasFile = item.has_file;
+            const fileName = item.original_filename || '';
+            const uploadDate = item.uploaded_at ? new Date(item.uploaded_at).toLocaleDateString() : '';
+            
+            html += `
+              <div class="item">
+                ${item.description}<br>
+                ${hasFile ? `
+                  <a href="/api/download/${item.item_id}" class="download-btn">Download</a>
+                  <a href="/api/view/${item.item_id}" class="view-btn" target="_blank">View</a>
+                  <span class="file-name">✓ ${fileName}</span>
+                  ${uploadDate ? `<span class="file-info">Uploaded: ${uploadDate}</span>` : ''}
+                ` : `
+                  <span class="file-status">No evidence file uploaded</span>
+                `}
+              </div>
+            `;
+          });
+        });
+      });
+      
+      content.innerHTML = html;
+    }
+
+    // Load on page load
+    loadEvidenceItems();
+  </script>
+
+</body>
+</html>
+
